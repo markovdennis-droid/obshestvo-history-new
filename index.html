@@ -197,7 +197,7 @@
     <!-- /Yandex.Metrika counter -->
 
 
-    <!-- Новогоднее оформление: лёгкое, без внешних изображений и скриптов. -->
+    <!-- Новогоднее оформление: снежинки, украшения, заснежённый баннер. -->
     <style>
       .holiday-snow {
         position: fixed;
@@ -208,18 +208,20 @@
         user-select: none;
       }
 
+      .holiday-snow[hidden] { display: none; }
+
       .holiday-snow__flake {
         position: absolute;
-        top: -25px;
+        top: -32px;
         left: var(--x);
         width: var(--size);
         height: var(--size);
         border-radius: 50%;
-        background: rgba(255,255,255,.92);
-        box-shadow: 0 0 1.5px rgba(74,114,155,.58), 0 0 5px rgba(255,255,255,.72);
+        background: radial-gradient(circle at 35% 30%, #fff, #f8fcff 70%, #e8f4ff);
+        box-shadow: 0 0 2px 1px rgba(89,137,180,.46), 0 0 8px rgba(255,255,255,.92);
         opacity: 0;
         will-change: transform, opacity;
-        animation: holiday-snowfall var(--time) var(--delay) linear 2 both;
+        animation: holiday-snowfall var(--time) var(--delay) linear infinite both;
       }
 
       .holiday-snow__flake--crystal {
@@ -228,18 +230,47 @@
         border-radius: 0;
         background: none;
         box-shadow: none;
-        color: rgba(255,255,255,.88);
+        color: #fff;
         font: var(--size)/1 Arial, Helvetica, sans-serif;
-        text-shadow: 0 0 1.5px rgba(74,114,155,.55), 0 0 6px rgba(255,255,255,.75);
+        text-shadow: 0 0 2px #729bc2, 0 0 6px rgba(255,255,255,.92);
       }
 
       @keyframes holiday-snowfall {
         0% { transform: translate3d(0, -2vh, 0) rotate(0deg); opacity: 0; }
-        8% { opacity: var(--opacity); }
+        7% { opacity: var(--opacity); }
         38% { transform: translate3d(var(--drift), 39vh, 0) rotate(95deg); }
         70% { transform: translate3d(calc(var(--drift) * -.5), 72vh, 0) rotate(165deg); }
-        90% { opacity: var(--opacity); }
-        100% { transform: translate3d(var(--drift), 110vh, 0) rotate(260deg); opacity: 0; }
+        92% { opacity: var(--opacity); }
+        100% { transform: translate3d(var(--drift), 112vh, 0) rotate(260deg); opacity: 0; }
+      }
+
+      .holiday-snow-toggle {
+        position: fixed;
+        right: max(9px, env(safe-area-inset-right));
+        bottom: max(10px, env(safe-area-inset-bottom));
+        z-index: 30;
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        padding: 0;
+        border: 1px solid #b6d2e8;
+        border-radius: 50%;
+        background: rgba(248,252,255,.94);
+        box-shadow: 0 3px 13px rgba(18,46,74,.15);
+        color: #2265a0;
+        font: 20px/1 Arial, Helvetica, sans-serif;
+        cursor: pointer;
+      }
+
+      .holiday-snow-toggle[aria-pressed="false"] {
+        color: #8b9aa5;
+        background: #f0f3f5;
+      }
+
+      .holiday-snow-toggle:focus-visible {
+        outline: 3px solid #266dc0;
+        outline-offset: 3px;
       }
 
       .holiday-ornaments {
@@ -310,29 +341,50 @@
       .holiday-bauble--left {
         --x: 1.65%;
         --cord: clamp(42px, 6.4vw, 101px);
-        --ball: clamp(18px, 2.45vw, 36px);
-        --light: #f5cd7a;
-        --color: #c7973e;
-        --dark: #875b1c;
+        --ball: clamp(22px, 2.85vw, 43px);
+        --light: #fff1a2;
+        --color: #f1b321;
+        --dark: #9c5f0a;
       }
 
       .holiday-bauble--right {
         --x: 98.15%;
         --cord: clamp(47px, 7.5vw, 113px);
-        --ball: clamp(19px, 2.65vw, 39px);
-        --light: #c95153;
-        --color: #8d292d;
-        --dark: #591619;
+        --ball: clamp(23px, 3.05vw, 46px);
+        --light: #ff7587;
+        --color: #dd193b;
+        --dark: #870b25;
       }
 
       .holiday-bauble--green {
         --x: 95.35%;
         --top: 12.8%;
         --cord: clamp(18px, 2.4vw, 36px);
-        --ball: clamp(15px, 1.8vw, 27px);
-        --light: #68a889;
-        --color: #285d46;
-        --dark: #113d2c;
+        --ball: clamp(18px, 2.25vw, 33px);
+        --light: #82e4a4;
+        --color: #1cb45e;
+        --dark: #086c37;
+      }
+
+      /* Снежная шапка лежит на верхней кромке баннера тренажёра. */
+      .ege-banner::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 24px;
+        z-index: 3;
+        pointer-events: none;
+        background:
+          linear-gradient(#fff, #fff) 0 0 / 100% 7px no-repeat,
+          radial-gradient(ellipse at 50% 0%, #fff 0 69%, transparent 73%) 0 0 / 88px 24px repeat-x,
+          radial-gradient(ellipse at 50% 0%, #f9fdff 0 67%, transparent 72%) 24px 1px / 56px 18px repeat-x;
+        filter: drop-shadow(0 2px 2px rgba(121,160,197,.45));
+      }
+
+      @media (max-width: 760px) {
+        .ege-banner::before { height: 19px; background-size: 100% 6px, 70px 19px, 45px 14px; }
       }
 
       @media (max-width: 760px) {
@@ -340,24 +392,24 @@
         .holiday-bauble--right {
           --x: 93%;
           --cord: 21px;
-          --ball: 25px;
+          --ball: 29px;
         }
         .holiday-bauble--green {
           --x: 82%;
           --top: 0;
           --cord: 32px;
-          --ball: 18px;
+          --ball: 23px;
         }
-        .holiday-snow__flake:nth-child(n+13) { display: none; }
+        .holiday-snow__flake:nth-child(n+23) { display: none; }
       }
 
       @media (prefers-reduced-motion: reduce) {
-        .holiday-snow { display: none; }
+        .holiday-snow, .holiday-snow-toggle { display: none; }
         .holiday-snow__flake { animation: none; }
       }
 
       @media print {
-        .holiday-snow, .holiday-ornaments { display: none; }
+        .holiday-snow, .holiday-ornaments, .holiday-snow-toggle { display: none; }
       }
     </style>
   </head>
@@ -365,26 +417,57 @@
     <noscript><div><img src="https://mc.yandex.ru/watch/112068884" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
     <a class="skip-link" href="#main">Перейти к содержанию</a>
 
-    <div class="holiday-snow" aria-hidden="true">
-      <span class="holiday-snow__flake" style="--x:3%;--size:5px;--time:21s;--delay:-4s;--drift:18px;--opacity:0.72"></span>
-      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:8%;--size:11px;--time:26s;--delay:-15s;--drift:-23px;--opacity:0.63">❄</span>
-      <span class="holiday-snow__flake" style="--x:14%;--size:3px;--time:18s;--delay:-7s;--drift:14px;--opacity:0.62"></span>
-      <span class="holiday-snow__flake" style="--x:20%;--size:5px;--time:24s;--delay:-19s;--drift:-25px;--opacity:0.66"></span>
-      <span class="holiday-snow__flake" style="--x:27%;--size:4px;--time:22s;--delay:-9s;--drift:21px;--opacity:0.58"></span>
-      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:33%;--size:12px;--time:25s;--delay:-20s;--drift:26px;--opacity:0.55">❄</span>
-      <span class="holiday-snow__flake" style="--x:40%;--size:5px;--time:27s;--delay:-11s;--drift:-20px;--opacity:0.64"></span>
-      <span class="holiday-snow__flake" style="--x:46%;--size:3px;--time:19s;--delay:-6s;--drift:15px;--opacity:0.58"></span>
-      <span class="holiday-snow__flake" style="--x:54%;--size:4px;--time:23s;--delay:-14s;--drift:22px;--opacity:0.58"></span>
-      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:61%;--size:11px;--time:28s;--delay:-19s;--drift:-19px;--opacity:0.58">❄</span>
-      <span class="holiday-snow__flake" style="--x:69%;--size:5px;--time:20s;--delay:-7s;--drift:24px;--opacity:0.68"></span>
-      <span class="holiday-snow__flake" style="--x:78%;--size:4px;--time:23s;--delay:-4s;--drift:-23px;--opacity:0.63"></span>
-      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:85%;--size:10px;--time:26s;--delay:-17s;--drift:26px;--opacity:0.65">❄</span>
-      <span class="holiday-snow__flake" style="--x:94%;--size:5px;--time:19s;--delay:-12s;--drift:-15px;--opacity:0.72"></span>
-      <span class="holiday-snow__flake" style="--x:12%;--size:3px;--time:27s;--delay:-24s;--drift:18px;--opacity:0.53"></span>
-      <span class="holiday-snow__flake" style="--x:38%;--size:4px;--time:24s;--delay:-5s;--drift:-22px;--opacity:0.55"></span>
-      <span class="holiday-snow__flake" style="--x:72%;--size:3px;--time:21s;--delay:-17s;--drift:23px;--opacity:0.56"></span>
-      <span class="holiday-snow__flake" style="--x:98%;--size:4px;--time:24s;--delay:-9s;--drift:-18px;--opacity:0.7"></span>
+    <div class="holiday-snow" id="holiday-snow" aria-hidden="true">
+      <span class="holiday-snow__flake" style="--x:3%;--size:4px;--time:26s;--delay:-4s;--drift:32px;--opacity:0.7"></span>
+      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:8%;--size:15px;--time:18s;--delay:-3s;--drift:-23px;--opacity:0.83">❄</span>
+      <span class="holiday-snow__flake" style="--x:14%;--size:8px;--time:24s;--delay:-8s;--drift:-19px;--opacity:0.88"></span>
+      <span class="holiday-snow__flake" style="--x:20%;--size:7px;--time:16s;--delay:-12s;--drift:31px;--opacity:0.75"></span>
+      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:27%;--size:13px;--time:18s;--delay:-15s;--drift:-33px;--opacity:0.78">❄</span>
+      <span class="holiday-snow__flake" style="--x:33%;--size:8px;--time:26s;--delay:-6s;--drift:-33px;--opacity:0.88"></span>
+      <span class="holiday-snow__flake" style="--x:40%;--size:5px;--time:16s;--delay:-11s;--drift:-24px;--opacity:0.84"></span>
+      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:46%;--size:14px;--time:17s;--delay:-12s;--drift:-25px;--opacity:0.87">❄</span>
+      <span class="holiday-snow__flake" style="--x:54%;--size:5px;--time:25s;--delay:-23s;--drift:19px;--opacity:0.7"></span>
+      <span class="holiday-snow__flake" style="--x:61%;--size:7px;--time:23s;--delay:-10s;--drift:23px;--opacity:0.92"></span>
+      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:69%;--size:16px;--time:18s;--delay:-11s;--drift:28px;--opacity:0.81">❄</span>
+      <span class="holiday-snow__flake" style="--x:78%;--size:7px;--time:25s;--delay:-7s;--drift:-28px;--opacity:0.77"></span>
+      <span class="holiday-snow__flake" style="--x:85%;--size:8px;--time:17s;--delay:-2s;--drift:-35px;--opacity:0.78"></span>
+      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:94%;--size:13px;--time:28s;--delay:-21s;--drift:-32px;--opacity:0.82">❄</span>
+      <span class="holiday-snow__flake" style="--x:12%;--size:5px;--time:27s;--delay:-15s;--drift:-19px;--opacity:0.85"></span>
+      <span class="holiday-snow__flake" style="--x:38%;--size:6px;--time:17s;--delay:-13s;--drift:-16px;--opacity:0.86"></span>
+      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:72%;--size:15px;--time:20s;--delay:-13s;--drift:18px;--opacity:0.8">❄</span>
+      <span class="holiday-snow__flake" style="--x:98%;--size:5px;--time:16s;--delay:-15s;--drift:-18px;--opacity:0.74"></span>
+      <span class="holiday-snow__flake" style="--x:6%;--size:8px;--time:25s;--delay:-20s;--drift:-20px;--opacity:0.92"></span>
+      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:17%;--size:12px;--time:17s;--delay:-8s;--drift:18px;--opacity:0.7">❄</span>
+      <span class="holiday-snow__flake" style="--x:26%;--size:4px;--time:21s;--delay:-8s;--drift:-19px;--opacity:0.82"></span>
+      <span class="holiday-snow__flake" style="--x:34%;--size:5px;--time:26s;--delay:-10s;--drift:-21px;--opacity:0.77"></span>
+      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:43%;--size:20px;--time:21s;--delay:-2s;--drift:-31px;--opacity:0.73">❄</span>
+      <span class="holiday-snow__flake" style="--x:51%;--size:8px;--time:24s;--delay:-16s;--drift:23px;--opacity:0.9"></span>
+      <span class="holiday-snow__flake" style="--x:58%;--size:7px;--time:28s;--delay:-3s;--drift:22px;--opacity:0.71"></span>
+      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:66%;--size:12px;--time:28s;--delay:-3s;--drift:-17px;--opacity:0.85">❄</span>
+      <span class="holiday-snow__flake" style="--x:74%;--size:7px;--time:22s;--delay:-14s;--drift:27px;--opacity:0.89"></span>
+      <span class="holiday-snow__flake" style="--x:83%;--size:7px;--time:26s;--delay:-4s;--drift:32px;--opacity:0.8"></span>
+      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:91%;--size:21px;--time:19s;--delay:-4s;--drift:-20px;--opacity:0.72">❄</span>
+      <span class="holiday-snow__flake" style="--x:97%;--size:4px;--time:25s;--delay:-21s;--drift:-24px;--opacity:0.69"></span>
+      <span class="holiday-snow__flake" style="--x:5%;--size:6px;--time:26s;--delay:-15s;--drift:16px;--opacity:0.88"></span>
+      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:23%;--size:21px;--time:27s;--delay:-23s;--drift:34px;--opacity:0.79">❄</span>
+      <span class="holiday-snow__flake" style="--x:48%;--size:5px;--time:23s;--delay:-10s;--drift:32px;--opacity:0.86"></span>
+      <span class="holiday-snow__flake" style="--x:63%;--size:4px;--time:26s;--delay:-25s;--drift:-28px;--opacity:0.85"></span>
+      <span class="holiday-snow__flake holiday-snow__flake--crystal" style="--x:80%;--size:14px;--time:28s;--delay:-25s;--drift:25px;--opacity:0.9">❄</span>
+      <span class="holiday-snow__flake" style="--x:89%;--size:5px;--time:22s;--delay:-15s;--drift:25px;--opacity:0.84"></span>
     </div>
+    <button class="holiday-snow-toggle" id="holiday-snow-toggle" type="button" aria-label="Снег" aria-pressed="true" title="Выключить снег">❄</button>
+    <script>
+      (function () {
+        var snow = document.getElementById("holiday-snow");
+        var toggle = document.getElementById("holiday-snow-toggle");
+        toggle.addEventListener("click", function () {
+          var enabled = toggle.getAttribute("aria-pressed") !== "true";
+          snow.hidden = !enabled;
+          toggle.setAttribute("aria-pressed", String(enabled));
+          toggle.title = enabled ? "Выключить снег" : "Включить снег";
+        });
+      })();
+    </script>
 
     <main id="main">
       <section class="hero" aria-label="Занятия с репетитором">
@@ -791,13 +874,13 @@
           <a class="contact-button contact-button--primary" href="https://t.me/obshestvohistory257?direct" target="_blank" rel="noopener noreferrer">
             <span>Написать в Telegram</span><span aria-hidden="true">↗</span>
           </a>
-          <a class="contact-button" href="mailto:trainingseller@yandex.ru">
+          <a class="contact-button" href="mailto:egetraining@mail.ru">
             <span>Написать на почту</span><span aria-hidden="true">@</span>
           </a>
           <a class="contact-button" href="https://t.me/obshestvohistory257" target="_blank" rel="noopener noreferrer">
             <span>Группа в Telegram</span><span aria-hidden="true">↗</span>
           </a>
-          <p class="contacts__note">@obshestvohistory257<br />trainingseller@yandex.ru</p>
+          <p class="contacts__note">@obshestvohistory257<br />egetraining@mail.ru</p>
         </div>
       </section>
     </main>
